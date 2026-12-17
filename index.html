@@ -13,7 +13,7 @@ img{max-width:100%}
 <title>Amro Al-Deek | Full Stack Software Engineer</title>
 <meta name="description" content="Full Stack Software Engineer from Palestine. Java and Go backends, data engineering, automation and computer vision.">
 <meta name="theme-color" content="#2536c9">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232536c9'/%3E%3Ctext%20x='32'%20y='47'%20font-size='42'%20font-weight='800'%20text-anchor='middle'%20fill='%23ffb423'%20font-family='Arial%2CHelvetica%2Csans-serif'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23ffb423%22/%3E%3Cg%20transform=%22rotate%280%2032%2032%29%22%3E%3Cpath%20transform=%22translate%2813.03%2051.00%29%20scale%280.05758%20-0.05758%29%22%20d=%22M4%200%20225%20660H435L655%200H480L332%20529H326L177%200ZM129%20117V231H550V117Z%22%20fill=%22%2310163f%22/%3E%3C/g%3E%3C/svg%3E">
 <!-- Link preview (LinkedIn, WhatsApp, X, Slack). og:image must be a full web address. It is set for a GitHub Pages repository named Amro-Deek.github.io. If your site lives at another address, change amro-deek.github.io in the two image lines below. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Amro Al-Deek | Full Stack Software Engineer">
@@ -469,7 +469,7 @@ pre{margin:14px 0 0;background:var(--deep);color:#bfe9da;font:400 .7rem/1.55 var
 const CONTENT={
 rooms:[
   {id:'me',title:'Me',cls:'k0',cta:'Meet me',blurb:'Who I am, what I studied and where I come from.'},
-  {id:'work',title:'Work',cls:'',cta:'See my work',blurb:'A verified student marketplace, Go microservices, a crawler for 40,000+ records, an Arabic bank-form reader and a trilingual store.'},
+  {id:'work',title:'Work',cls:'',cta:'See my work',blurb:'Go microservices, a crawler for 40,000+ records, a verified student marketplace, an Arabic bank-form reader and a trilingual store.'},
   {id:'honors',title:'Honors',cls:'k4',cta:'See my honors',blurb:'The Baramki Award, the Palestinian Student Scholarship Fund and other recognition.'},
   {id:'music',title:'Music',cls:'k2',cta:'Hear my music',blurb:'Oud, my family band and the Birzeit University choir. There is an oud you can play.'},
   {id:'growth',title:'Growth',cls:'k3',cta:'See my growth',blurb:'Meta ads, websites and content. 37K+ impressions on about $44 of spend.'}
@@ -479,7 +479,7 @@ me:{
   photo:{src:'img/amro.jpg',alt:'Portrait of Amro Al-Deek'},
   intro:[
     'I am a full stack software engineer and a 2026 Computer Science graduate of Birzeit University. My core is backend engineering in Java and Go: hexagonal architecture, PostgreSQL, secure access with Keycloak, and cloud delivery on AWS with automated tests and CI/CD.',
-    'I have built production systems for clients in Saudi Arabia, Qatar and Turkey. At <a class="xl" href="#janbik">Janbik</a>, I built Go microservices on hexagonal architecture, with Keycloak role-based access, type-safe PostgreSQL access through sqlc, and CI/CD with Playwright end-to-end tests. For my graduation project, <a class="xl" href="#dealna">Dealna</a>, I led the technical side of a verified student marketplace with hybrid semantic search and fair queues.',
+    'I have worked on production systems for clients in Saudi Arabia, Qatar and Turkey. At <a class="xl" href="#janbik">Janbik</a>, I built Go microservices on hexagonal architecture, with Keycloak role-based access, type-safe PostgreSQL access through sqlc, and CI/CD with Playwright end-to-end tests. For my graduation project, <a class="xl" href="#dealna">Dealna</a>, I led the technical side of a verified student marketplace with hybrid semantic search and fair queues.',
     'I also build data automation and the web around it: <a class="xl" href="#sinavbox">crawlers that collected 40,000+ records</a>, <a class="xl" href="#ocr">a computer vision project for a bank</a> that took Arabic form reading from 85% to 97% accuracy on real scans, and <a class="xl" href="#tafaseel">a trilingual online store I own with 900+ products</a>. I have led marketing for many projects too.'],
   facts:[['Based in','Palestine (UTC+3)'],['Studied','B.Sc. Computer Science, Birzeit University, 2026'],['Core stack','Java, Go, PostgreSQL, AWS, Keycloak'],['Also','Python, TypeScript, React, Next.js, Qdrant'],['Open to','Remote and on-site roles, full-time or contract']],
   folds:[
@@ -518,14 +518,14 @@ projects:[
  {id:'ocr',short:'Banking OCR',title:'Arabic–English banking OCR',headline:'Reading Arabic bank forms',when:'Oct–Dec 2026',where:'Saudi bank client, remote',
   blurb:'Reads Arabic bank forms offline. Real-scan accuracy from 85.12% to 97.37%.',
   lead:'An offline, CPU-only, deterministic Arabic–English extraction system for 39-field and 75-field forms.',
-  tools:['OCR and vision','Model fine-tuning'],theme:{bg:'#0b1038',fg:'#fbfcff',dark:1},demo:'scan',
+  tools:['OCR and vision','Model fine-tuning','Data synthesis'],theme:{bg:'#0b1038',fg:'#fbfcff',dark:1},demo:'scan',
   stats:[['85.12 → 97.37%','real-scan accuracy'],['77%','lower character error'],['13–28 s','per document']],
   folds:[
    {t:'How the extraction works',open:true,body:'<ul><li>Offline, CPU-only and deterministic, so the same page always gives the same result.</li><li>Page alignment, mark classification, stamp and barcode suppression, rotation recovery.</li><li>Two Arabic vision-text models fine-tuned on 44K synthetic crops, combined with base OCR engines by voting.</li></ul>'},
    {t:'Results',body:'<ul><li>Real scans: 85.12% to 97.37%.</li><li>Stress test on 3,000+ synthetic files: 74.14% to 96.19%.</li><li>Field detection on complex multi-page forms: 69.7% to 98.97%.</li><li>Character error on real Guarantee forms cut by 77%.</li><li>1 to 5 page documents in 13 to 28 seconds, inside the bank\'s 30 to 90 second SLA.</li></ul>'}]},
 
- {id:'tammeni',compact:1,title:'Tammeni, Qatar',when:'Aug–Sep 2026',blurb:'Architecture and bilingual React prototypes for a quote comparison platform.',tools:['React','TypeScript','Tailwind','Hexagonal architecture'],
-  body:'<p>Refined the BRD and SRS, designed a hexagonal architecture for mobile, corporate and broker products, and built bilingual React prototypes for quote comparison, tenders and Apple Pay.</p>'},
+ {id:'tammeni',compact:1,title:'Tammeni, Qatar',when:'Aug–Sep 2026',blurb:'An end-to-end digital insurance ecosystem for Qatar, from requirements and architecture to interactive B2C and B2B prototypes.',tools:['React','TypeScript','Tailwind','Playwright','Hexagonal architecture'],
+  body:'<p>A dual-platform insurance ecosystem for individuals and businesses in Qatar, designed to local regulatory standards. Customers discover, compare, bind and manage cover from several carriers in one place. I took part from the founding stage as a full stack software engineer, from requirements through to interactive prototypes.</p><ul><li><strong>Requirements and architecture.</strong> Contributed to the BRD and SRS during the founding stage, helping turn business requirements into engineering specifications. Designed a hexagonal architecture that serves a B2C mobile app, a B2B corporate portal and a broker console.</li><li><strong>Resilient integration.</strong> A dual-track orchestration layer connects modern front ends to carriers with legacy systems. When a carrier has no real-time endpoint or times out, the request falls back to a managed back-office workflow under a single SLA clock, so customers never meet an error.</li><li><strong>Guided onboarding.</strong> A state-driven guided product tour led by an animated character guide. A custom spotlight overlay keeps the target action sharp and blocks off-path clicks, and guests see only the top recommended quote first, which stays attached to them through sign-up.</li><li><strong>B2C and B2B journeys.</strong> A 30+ screen B2C prototype across six insurance lines and the full post-purchase lifecycle, plus corporate journeys for fleet quotation, tenders and a consolidated checkout, with approval by the company\'s authorized signatory through a secure link.</li><li><strong>Quality and reuse.</strong> Playwright end-to-end suites verify every step of both onboarding journeys. The visual language is extracted into a reusable, domain-agnostic component kit with automated design-token checks.</li></ul>'},
 
  {id:'dealna',short:'Dealna',title:'Dealna',when:'2025–2026',where:'Birzeit University graduation project',
   blurb:'A verified student marketplace with semantic search and fair queues.',
