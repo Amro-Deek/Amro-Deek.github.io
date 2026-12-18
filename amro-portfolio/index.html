@@ -58,6 +58,10 @@ h1:focus,h2:focus{outline:none}
 .dark .where,.oud .where,.ph[data-dark] .where{color:var(--amber)}
 .lead{max-width:58ch;margin-top:1rem;font-size:1.08rem}
 .note{font:400 .76rem/1.5 var(--m);opacity:.78;margin-top:.9rem}
+.vid{display:block;position:relative;max-width:260px;margin-top:1rem;border:2px solid currentColor;border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .2s ease-out}
+.vid img{display:block;width:100%;height:auto}
+.vid span{position:absolute;inset:auto 0 0 0;padding:.65rem .85rem;background:var(--amber);color:var(--deep);font:600 .88rem var(--m)}
+.vid:hover{transform:translateY(-3px)}
 .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:2.5rem;margin-top:2rem;align-items:start}
 .two>*{min-width:0}
@@ -238,12 +242,33 @@ pre{margin:14px 0 0;background:var(--deep);color:#bfe9da;font:400 .7rem/1.55 var
 .doc .lbx:hover,.doc .lbx:focus-visible{transform:rotate(0) scale(1.02)}
 .reel.one .ritem{max-width:100%}.reel.one .ritem.doc{max-width:420px}
 .rbtns{display:flex;gap:.5rem;justify-content:flex-end}
+/* post grid (Namaa): every post opens in the zoom view */
+.pglabel{margin-top:1.6rem}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-top:.4rem}
+.pgrid .ritem{flex:none;max-width:none}
+.pgrid .lbx{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .2s ease-out,box-shadow .2s ease-out}
+.pgrid .lbx:hover,.pgrid .lbx:focus-visible{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.45),6px 6px 0 var(--amber)}
+.pgrid figcaption{display:none}
+.pgmore{margin-top:1rem}
+@media(max-width:620px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rbtns button{min-width:42px;padding:.4rem .8rem}
 /* music room: images stack vertically, every image reacts to hover */
 #v-music .rtrack{flex-direction:column;overflow:visible;scroll-snap-type:none;gap:1.8rem;padding:1.2rem .4rem 1rem}
 #v-music .ritem{flex:0 0 auto;width:100%;max-width:560px}
 #v-music .ritem:has(img[width="674"]){max-width:420px}
 #v-music .rbtns{display:none}
+/* me room: the certificate sits straight, then lifts and tilts on hover like the music room images */
+#v-me .doc .lbx{transform:none;border-radius:6px;box-shadow:0 10px 24px rgba(16,22,63,.22);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,filter .5s}
+#v-me .doc .lbx:hover,#v-me .doc .lbx:focus-visible{transform:translateY(-8px) scale(1.03) rotate(-.7deg);box-shadow:0 22px 44px rgba(16,22,63,.35),10px 10px 0 var(--amber);filter:saturate(1.12) brightness(1.04)}
+/* growth room: each project is its own spaced, bordered card so Chairna reads as clearly as Namaa */
+#v-growth .fold{border-bottom:0;margin-top:2.4rem}
+#v-growth .fold details{margin-top:clamp(1.25rem,3vw,2rem);border:1.5px solid currentColor;border-radius:12px;overflow:hidden}
+#v-growth .fold details:first-child{margin-top:0}
+#v-growth summary{min-height:76px;padding:clamp(1.1rem,3vw,1.6rem) clamp(1rem,3vw,1.75rem);font-size:clamp(1.1rem,3.2vw,1.55rem);font-family:var(--d)}
+#v-growth .fold details>div{padding:.25rem clamp(1rem,3vw,1.75rem) clamp(1.4rem,3.5vw,2rem)}
+/* honors room: same straight-then-tilt behaviour for every image */
+#v-honors .lbx{transform:none;border-radius:6px;box-shadow:0 10px 24px rgba(16,22,63,.22);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,filter .5s}
+#v-honors .lbx:hover,#v-honors .lbx:focus-visible{transform:translateY(-8px) scale(1.03) rotate(-.7deg);box-shadow:0 22px 44px rgba(16,22,63,.35),10px 10px 0 var(--amber);filter:saturate(1.12) brightness(1.04)}
 #v-music .lbx{border-radius:6px;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,filter .5s}
 #v-music .ritem figcaption{transition:color .4s,translate .4s}
 #v-music .lbx:hover,#v-music .lbx:focus-visible{transform:translateY(-8px) scale(1.03) rotate(-.7deg);box-shadow:0 22px 44px rgba(0,0,0,.5),10px 10px 0 var(--amber);filter:saturate(1.12) brightness(1.04)}
@@ -472,7 +497,7 @@ rooms:[
   {id:'work',title:'Work',cls:'',cta:'See my work',blurb:'Go microservices, a crawler for 40,000+ records, a verified student marketplace, an Arabic bank-form reader and a trilingual store.'},
   {id:'honors',title:'Honors',cls:'k4',cta:'See my honors',blurb:'The Baramki Award, the Palestinian Student Scholarship Fund and other recognition.'},
   {id:'music',title:'Music',cls:'k2',cta:'Hear my music',blurb:'Oud, my family band and the Birzeit University choir. There is an oud you can play.'},
-  {id:'growth',title:'Growth',cls:'k3',cta:'See my growth',blurb:'Meta ads, websites and content. 37K+ impressions on about $44 of spend.'}
+  {id:'growth',title:'Growth',cls:'k3',cta:'See my growth',blurb:'Meta ads, websites and content. 62K+ impressions and 189 messaging conversations on about $113 of spend.'}
 ],
 
 me:{
@@ -516,13 +541,16 @@ projects:[
    {t:'Media pipeline',body:'<p>Extraction of embedded Base64 images, file organisation and cloud storage on AWS S3 and the Google Drive API.</p>'}]},
 
  {id:'ocr',short:'Banking OCR',title:'Arabic–English banking OCR',headline:'Reading Arabic bank forms',when:'Oct–Dec 2026',where:'Saudi bank client, remote',
-  blurb:'Reads Arabic bank forms offline. Real-scan accuracy from 85.12% to 97.37%.',
-  lead:'An offline, CPU-only, deterministic Arabic–English extraction system for 39-field and 75-field forms.',
+  blurb:'Offline Arabic bank-form extraction. Real-scan accuracy from 85.12% to 97.37%.',
+  lead:'An offline, CPU-only, deterministic Arabic–English extraction system for 39-field and 75-field bank forms, built on computer vision and fine-tuned models.',
   tools:['OCR and vision','Model fine-tuning','Data synthesis'],theme:{bg:'#0b1038',fg:'#fbfcff',dark:1},demo:'scan',
-  stats:[['85.12 → 97.37%','real-scan accuracy'],['77%','lower character error'],['13–28 s','per document']],
+  stats:[['85.12 → 97.37%','real-scan accuracy'],['69.7 → 98.97%','field detection on complex forms'],['77%','lower character error'],['40+','feature-flagged experiments']],
   folds:[
-   {t:'How the extraction works',open:true,body:'<ul><li>Offline, CPU-only and deterministic, so the same page always gives the same result.</li><li>Page alignment, mark classification, stamp and barcode suppression, rotation recovery.</li><li>Two Arabic vision-text models fine-tuned on 44K synthetic crops, combined with base OCR engines by voting.</li></ul>'},
-   {t:'Results',body:'<ul><li>Real scans: 85.12% to 97.37%.</li><li>Stress test on 3,000+ synthetic files: 74.14% to 96.19%.</li><li>Field detection on complex multi-page forms: 69.7% to 98.97%.</li><li>Character error on real Guarantee forms cut by 77%.</li><li>1 to 5 page documents in 13 to 28 seconds, inside the bank\'s 30 to 90 second SLA.</li></ul>'}]},
+   {t:'Computer vision pipeline',open:true,body:'<ul><li>Page alignment and rotation recovery, so skewed or rotated scans are read correctly.</li><li>Stamp and barcode suppression, so overprinted marks do not corrupt the text beneath them.</li><li>Mark classification.</li><li>Field detection on complex multi-page forms rose from 69.7% to 98.97%.</li></ul>'},
+   {t:'Modelling',body:'<ul><li>Two Arabic vision-text models, fine-tuned on 44K synthetic crops.</li><li>Combined with the base OCR engines in an ensemble that decides by voting.</li><li>Character error rate on real Guarantee forms cut by 77%.</li></ul>'},
+   {t:'Synthetic data',body:'<ul><li>44K synthetic crops for fine-tuning the models.</li><li>3,000+ synthetic files as a stress test, where accuracy rose from 74.14% to 96.19%.</li></ul>'},
+   {t:'Production constraints',body:'<ul><li>Offline, CPU-only and deterministic, so the same page always gives the same result.</li><li>Real-scan accuracy rose from 85.12% to 97.37%.</li><li>1 to 5 page documents in 13 to 28 seconds, inside the bank\'s 30 to 90 second SLA.</li></ul>'},
+   {t:'Evaluation and release discipline',body:'<ul><li>42 independently feature-flagged experiments. 33 were promoted to production, and 9 were rejected after failing the promotion gate. Alongside them, 10+ GPU fine-tuning and weight-averaging runs.</li><li>Automated tests parse the code itself and block hardcoded form text, label lists and page-coordinate constants from the extraction engine, so it has to stay general and cannot be tuned to one bank layout.</li><li>Further gates check for train and test leakage, and test on fonts the models have never seen.</li><li>Results are measured against privacy-redacted baselines, with confidence intervals computed by resampling whole documents, so pages from one document cannot inflate the numbers.</li><li>Built with AI coding agents under guardrails. Short, bounded context documents and automated CI checks stopped the agents from hardcoding shortcuts, leaking test data into training or introducing silent regressions.</li></ul>'}]},
 
  {id:'tammeni',compact:1,title:'Tammeni, Qatar',when:'Aug–Sep 2026',blurb:'An end-to-end digital insurance ecosystem for Qatar, from requirements and architecture to interactive B2C and B2B prototypes.',tools:['React','TypeScript','Tailwind','Playwright','Hexagonal architecture'],
   body:'<p>A dual-platform insurance ecosystem for individuals and businesses in Qatar, designed to local regulatory standards. Customers discover, compare, bind and manage cover from several carriers in one place. I took part from the founding stage as a full stack software engineer, from requirements through to interactive prototypes.</p><ul><li><strong>Requirements and architecture.</strong> Contributed to the BRD and SRS during the founding stage, helping turn business requirements into engineering specifications. Designed a hexagonal architecture that serves a B2C mobile app, a B2B corporate portal and a broker console.</li><li><strong>Resilient integration.</strong> A dual-track orchestration layer connects modern front ends to carriers with legacy systems. When a carrier has no real-time endpoint or times out, the request falls back to a managed back-office workflow under a single SLA clock, so customers never meet an error.</li><li><strong>Guided onboarding.</strong> A state-driven guided product tour led by an animated character guide. A custom spotlight overlay keeps the target action sharp and blocks off-path clicks, and guests see only the top recommended quote first, which stays attached to them through sign-up.</li><li><strong>B2C and B2B journeys.</strong> A 30+ screen B2C prototype across six insurance lines and the full post-purchase lifecycle, plus corporate journeys for fleet quotation, tenders and a consolidated checkout, with approval by the company\'s authorized signatory through a secure link.</li><li><strong>Quality and reuse.</strong> Playwright end-to-end suites verify every step of both onboarding journeys. The visual language is extracted into a reusable, domain-agnostic component kit with automated design-token checks.</li></ul>'},
@@ -579,23 +607,23 @@ music:{
   quote:'أي إبداع، سواء كان سطراً برمجياً أو وتراً موسيقياً، يفقد قيمته الحقيقية إن لم يكن مسخراً لخدمة الإنسان والارتقاء بواقعه.',
   quoteEn:'Any creation, a line of code or a musical string, loses its real value if it does not serve people and improve their reality.',
   folds:[
-   {t:'Growing up with the family band',open:true,body:'<p>My parents raised us on committed song, from the school of Sheikh Imam and Ahmed Fouad Negm. With our family group, Ushaq al-Sheikh Imam, I performed at the Mahmoud Darwish Museum, Al-Hamra Palace and Sareyyet Ramallah, and in Haifa and Nazareth.</p>',
+   {t:'Growing up with the family band',open:true,body:'<p>My parents raised us on committed song, from the school of Sheikh Imam and Ahmed Fouad Negm. With our family group, Ushaq al-Sheikh Imam, we performed on many stages, including the Mahmoud Darwish Museum, Al-Hamra Palace and Sareyyet Ramallah, all the way to Haifa and Nazareth.</p>',
     media:[{src:'img/family.jpg',w:750,h:493,alt:'A family group with an oud and a frame drum performing on stage',cap:'As a child with my family at the An-Najah National University festival, 22 September 2016.'}],
     after:'<p style="margin-top:.8rem"><a href="https://www.youtube.com/@amrotaha853" target="_blank" rel="noopener">Watch the archive on YouTube</a></p>'},
-   {t:'Sanabel, Birzeit University choir',body:'<p>Years of rehearsals led by Mohammad Al-Hajj and Dr. Jeries Boullata, including the 48th graduation ceremony.</p>',
+   {t:'Sanabel, Birzeit University choir',body:'<p>Years of rehearsals led by Dr. Jeries Boullata, including the 48th graduation ceremony.</p>',
     media:[{src:'img/choir.jpg',w:1400,h:572,alt:'Sanabel choir and musicians on an outdoor graduation stage',cap:'Sanabel at the 48th graduation ceremony. Photo: Studio Farah.'},
      {src:'img/grad-badge.jpg',w:674,h:440,alt:'My Sanabel choir badge for the 48th Birzeit University graduation ceremony',cap:'My Sanabel badge for the 48th graduation ceremony.'}]},
-   {t:'Welcoming new students',body:'<p>I played oud and sang so first-year students would feel at home from day one.</p>',
+   {t:'Welcoming new students',body:'<p>We played oud and sang so first-year students would feel at home from day one.</p>',
     media:[{src:'img/welcome.jpg',w:1200,h:799,alt:'Three musicians seated on stage playing string instruments',cap:'Nasib Shaheen Theatre, Birzeit University.'}]},
-   {t:'Behind the stage at Layali Birzeit',body:'<p>On the organising team I looked after visiting artists: reception, accommodation, schedules and movement on stage. It taught me to stay calm when things go wrong.</p>'}]
+   {t:'Behind the stage at Layali Birzeit',body:'<p>On the organising team we looked after visiting artists: reception, accommodation, schedules and movement on stage.</p>'}]
 },
 
 growth:{
   lead:'Alongside engineering, I lead marketing: campaigns, content, websites and conversion tracking.',
-  stats:[['37K+','ad impressions'],['1.5K+','link clicks'],['137','messaging conversations'],['~$44','total Meta ad spend']],
+  stats:[['62K+','ad impressions'],['1.5K+','link clicks'],['189','messaging conversations'],['~$113','total Meta ad spend']],
   folds:[
-   {t:'Namaa · Marketing team lead',open:true,media:{type:'browser',domain:'namaa-pos.vercel.app',url:'https://namaa-pos.vercel.app/',src:'img/namaa-live.jpg',alt:'The Namaa website hero'},body:'<ul><li>Lead a two-person team from campaign idea to publishing.</li><li>Helped create the marketing website, product videos, visuals and social content for an accounting, sales, inventory and point-of-sale platform.</li><li><a href="https://namaa-pos.vercel.app/" target="_blank" rel="noopener">See the Namaa site</a></li></ul>'},
-   {t:'Chairna · Marketing and growth lead',media:{type:'browser',domain:'chairna.netlify.app',url:'https://chairna.netlify.app/',src:'img/chairna-live.jpg',alt:'The Chairna website, colours section'},body:'<ul><li>Built the whole digital presence: website, social pages, campaign ideas, visuals, customer messages and price negotiation.</li><li>Ran Meta Ads on Facebook and Instagram, tracking clicks, page views, conversations and WhatsApp conversions.</li><li>488 landing-page views. About $0.03 per page view and $0.22 per conversation on the respective campaigns.</li><li><a href="https://chairna.netlify.app/" target="_blank" rel="noopener">chairna.netlify.app</a></li></ul>'}]
+   {t:'Namaa · Marketing and growth team lead',open:true,media:{type:'browser',domain:'namaa-pos.vercel.app',url:'https://namaa-pos.vercel.app/',src:'img/namaa-live.jpg',alt:'The Namaa website hero'},grid:{label:'Namaa social posts',items:[{src:'img/namaa-post-01.jpg',w:1080,h:1350,alt:'Namaa social post. Post 1 of 8: “This is Namaa. Run your shop, all in one place.”',cap:'Post 1 of 8: “This is Namaa. Run your shop, all in one place.”'},{src:'img/namaa-post-02.jpg',w:1080,h:1350,alt:'Namaa social post. Post 2 of 8: “Try it first, then decide at your own pace.” A free trial.',cap:'Post 2 of 8: “Try it first, then decide at your own pace.” A free trial.'},{src:'img/namaa-post-03.jpg',w:1080,h:1350,alt:'Namaa social post. Post 3 of 8: “Internet down? Selling continues.” Online and offline selling.',cap:'Post 3 of 8: “Internet down? Selling continues.” Online and offline selling.'},{src:'img/namaa-post-04.jpg',w:1080,h:1350,alt:'Namaa social post. Post 4 of 8: “From day one, we are with you.” Shop setup.',cap:'Post 4 of 8: “From day one, we are with you.” Shop setup.'},{src:'img/namaa-post-05.jpg',w:1080,h:1350,alt:'Namaa social post. Post 5 of 8: “Everyone has their own permissions.” User roles.',cap:'Post 5 of 8: “Everyone has their own permissions.” User roles.'},{src:'img/namaa-post-06.jpg',w:1080,h:1350,alt:'Namaa social post. Post 6 of 8: “Your shop grows, and Namaa grows with it.” Custom properties.',cap:'Post 6 of 8: “Your shop grows, and Namaa grows with it.” Custom properties.'},{src:'img/namaa-post-07.jpg',w:1080,h:1350,alt:'Namaa social post. Post 7 of 8: “Wherever you work, Namaa is with you.” Computers and phones.',cap:'Post 7 of 8: “Wherever you work, Namaa is with you.” Computers and phones.'},{src:'img/namaa-post-08.jpg',w:1080,h:1350,alt:'Namaa social post. Post 8 of 8: “Launch price, in 3 payments.” $600 in total, plus 200 shekels a year for support, updates and maintenance.',cap:'Post 8 of 8: “Launch price, in 3 payments.” $600 in total, plus 200 shekels a year for support, updates and maintenance.'}]},body:'<ul><li>Lead a team from campaign idea to publishing.</li><li>Helped create the marketing website, product videos, visuals and social content for an accounting, sales, inventory and point-of-sale platform.</li><li>Ran Meta Ads engagement and sales campaigns, driving 52 messaging conversations and 25K+ impressions on about $69 of spend ($1.26 to $1.42 per conversation).</li><li><a href="https://namaa-pos.vercel.app/" target="_blank" rel="noopener">See the Namaa site</a></li></ul>'},
+   {t:'Chairna · Marketing and growth lead',media:{type:'browser',domain:'chairna.netlify.app',url:'https://chairna.netlify.app/',src:'img/chairna-live.jpg',alt:'The Chairna website, colours section'},body:'<ul><li>Built the whole digital presence: website, social pages, campaign ideas, visuals, customer messages and price negotiation.</li><li>Produced the Chairna video ad end to end, from the first idea to the final video.</li><li>Ran Meta Ads on Facebook and Instagram, tracking clicks, page views, conversations and WhatsApp conversions.</li><li>488 landing-page views. About $0.03 per page view and $0.22 per conversation on the respective campaigns.</li><li><a href="https://chairna.netlify.app/" target="_blank" rel="noopener">chairna.netlify.app</a></li></ul><a class="vid" href="https://drive.google.com/file/d/1M89YVrGjkkR1L7BE9LAOE7f-FTGSK1MI/view?usp=sharing" target="_blank" rel="noopener"><img src="img/chairna-video-ad.jpg" width="540" height="973" alt="A frame from the Chairna video ad: a cat on a white boucle chair with an elephant behind it" loading="lazy"><span>Watch the video ad ↗</span></a>'}]
 }
 };
 
@@ -615,7 +643,8 @@ function media(m){
   if(m.length===1) return `<div class="reel one">${fig(m[0],g,0)}</div>`;
   return `<div class="reel"><div class="rtrack" tabindex="0" aria-label="Images, scroll sideways">${m.map((x,i)=>fig(x,g,i)).join('')}</div><div class="rbtns"><button data-r="-1" aria-label="Previous image">←</button><button data-r="1" aria-label="Next image">→</button></div></div>`;
 }
-const fold=f=>`<details${f.open?' open':''}><summary>${f.t}</summary><div>${f.body||''}${media(f.media)}${f.after||''}</div></details>`;
+const pgrid=m=>{const g=++gid;return `${m.label?`<p class="where pglabel">${m.label}</p>`:''}<div class="pgrid">${m.items.map((x,i)=>fig(x,g,i)).join('')}</div>${m.href?`<a class="btn pgmore" href="${m.href}" target="_blank" rel="noopener">${m.btn||'See more'} ↗</a>`:''}`;};
+const fold=f=>`<details${f.open?' open':''}><summary>${f.t}</summary><div>${f.body||''}${media(f.media)}${f.grid?pgrid(f.grid):''}${f.after||''}</div></details>`;
 const folds=l=>l&&l.length?`<div class="fold">${l.map(fold).join('')}</div>`:'';
 const full=CONTENT.projects.filter(p=>!p.compact);
 const ROUTES=['home',...CONTENT.rooms.map(r=>r.id),...full.map(p=>p.id)];
@@ -688,6 +717,7 @@ let workSeen=false;
 function route(){
   let h=location.hash.slice(1)||'home'; if(!ROUTES.includes(h)) h='home';
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+  if(h==='growth') $$('#v-growth .fold details').forEach((d,i)=>{ d.open=(i===0); });
   const g=full.some(p=>p.id===h)?'work':h;
   $$('.dock a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+g));
   if(g==='work') workSeen=true; $('.dock a[href="#work"]').classList.toggle('hint',!workSeen);
