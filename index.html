@@ -260,12 +260,81 @@ pre{margin:14px 0 0;background:var(--deep);color:#bfe9da;font:400 .7rem/1.55 var
 /* me room: the certificate sits straight, then lifts and tilts on hover like the music room images */
 #v-me .doc .lbx{transform:none;border-radius:6px;box-shadow:0 10px 24px rgba(16,22,63,.22);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,filter .5s}
 #v-me .doc .lbx:hover,#v-me .doc .lbx:focus-visible{transform:translateY(-8px) scale(1.03) rotate(-.7deg);box-shadow:0 22px 44px rgba(16,22,63,.35),10px 10px 0 var(--amber);filter:saturate(1.12) brightness(1.04)}
-/* growth room: each project is its own spaced, bordered card so Chairna reads as clearly as Namaa */
-#v-growth .fold{border-bottom:0;margin-top:2.4rem}
-#v-growth .fold details{margin-top:clamp(1.25rem,3vw,2rem);border:1.5px solid currentColor;border-radius:12px;overflow:hidden}
-#v-growth .fold details:first-child{margin-top:0}
-#v-growth summary{min-height:76px;padding:clamp(1.1rem,3vw,1.6rem) clamp(1rem,3vw,1.75rem);font-size:clamp(1.1rem,3.2vw,1.55rem);font-family:var(--d)}
-#v-growth .fold details>div{padding:.25rem clamp(1rem,3vw,1.75rem) clamp(1.4rem,3.5vw,2rem)}
+/* growth room: expandable dossier cards with KPI pills, stacked preview thumbnails, 2-column body and post filmstrip */
+#v-growth .stats{padding-bottom:2rem;border-bottom:1px solid rgba(251,252,255,.2)}
+.dossiers{display:grid;grid-template-columns:minmax(0,1fr);gap:1.35rem;margin-top:2.2rem}
+.dossier{min-width:0;container-type:inline-size;background:#12194f;border:2px solid rgba(251,252,255,.78);border-radius:12px;transition:translate .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
+.dossier:hover{translate:-3px -3px;box-shadow:8px 8px 0 var(--amber)}
+.dossier:has(>details[open]){border-color:var(--white);box-shadow:10px 10px 0 var(--blue);translate:-3px -3px}
+#v-growth .dossier summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 1.2rem;align-items:center;padding:clamp(1rem,2.4vw,1.35rem) clamp(1rem,2.6vw,1.6rem);font-weight:400}
+#v-growth .dossier summary::after{display:none}
+.d-main{min-width:0}
+.d-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
+.gnum{font:600 .8rem var(--m);color:var(--deep);background:var(--amber);padding:.18rem .55rem;border-radius:30px}
+.d-title{font:750 clamp(1.3rem,3vw,1.85rem)/1.1 var(--d)}
+.gtag{font:500 .72rem var(--m);border:1px solid var(--amber);color:var(--amber);border-radius:30px;padding:.16rem .62rem}
+.d-role{display:block;font:400 .78rem var(--m);color:rgba(251,252,255,.78);margin-top:.32rem}
+.d-pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+.d-pill{font:500 .73rem var(--m);background:rgba(255,180,35,.13);border:1px solid rgba(255,180,35,.48);color:var(--amber);padding:.18rem .6rem;border-radius:30px}
+.d-right{display:flex;align-items:center;gap:.9rem}
+.d-thumbs{display:flex;align-items:center}
+.d-thumbs img{object-fit:cover;border-radius:6px;border:1.5px solid var(--white);background:var(--deep);box-shadow:0 6px 14px rgba(0,0,0,.4);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.d-thumbs .th-web{width:88px;height:56px;object-position:top}
+.d-thumbs .th-post{width:54px;height:68px;object-position:top}
+.d-thumbs .th-vid{width:52px;height:93px;object-position:center}
+.d-thumbs img+img{margin-left:-12px;transform:rotate(4deg)}
+.dossier summary:hover .d-thumbs img+img{transform:rotate(7deg) translate(3px,-2px)}
+@media(max-width:560px){.d-thumbs{display:none}}
+.d-icon{width:36px;height:36px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font:500 1.25rem/1 var(--m);transition:transform .25s,background .25s,color .25s,border-color .25s}
+.dossier details[open]>summary .d-icon{transform:rotate(45deg);background:var(--amber);border-color:var(--amber);color:var(--deep)}
+.dossier details[open]>summary .d-pills,.dossier details[open]>summary .d-thumbs{display:none}
+.dossier details::details-content{contain:layout}
+.d-body{padding:0 clamp(1rem,2.6vw,1.6rem) clamp(1.3rem,3vw,1.8rem);border-top:1px solid rgba(251,252,255,.2)}
+.gkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:.65rem;margin-top:1.15rem}
+.gkpi{background:rgba(251,252,255,.05);border:1px solid rgba(251,252,255,.2);border-radius:8px;padding:.65rem .85rem}
+.gkpi b{display:block;font:750 clamp(1.15rem,2.3vw,1.5rem)/1.15 var(--d);color:var(--amber);font-variant-numeric:tabular-nums}
+.gkpi span{display:block;font:400 .74rem/1.35 var(--m);opacity:.84;margin-top:.2rem}
+.gbody{display:grid;gap:1.5rem;margin-top:1.25rem;align-items:start}
+.gbody>*,.gvis>*{min-width:0}
+@container (min-width:720px){.dossier:has(.gvis) .gbody{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:2rem}}
+@supports not selector(:has(*)){@media(min-width:820px){.dossier.has-vis .gbody{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:2rem}}}
+.gcopy ul{margin:0;padding-left:1.15rem;display:grid;gap:.55rem}
+.gcopy li{max-width:54ch;color:rgba(251,252,255,.94)}
+.gacts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.gacts .btn.pri{background:var(--amber);border-color:var(--amber);color:var(--deep);font-weight:600}
+.gacts .btn.pri:hover{background:var(--white);border-color:var(--white);color:var(--deep)}
+.gvis{display:grid;gap:.85rem;align-items:stretch}
+#v-growth .browser{margin:0;border-color:rgba(251,252,255,.78);border-radius:10px;box-shadow:0 14px 32px rgba(0,0,0,.32)}
+#v-growth .shot{aspect-ratio:16/10}
+.gvis:has(.browser):has(.gvid){grid-template-columns:minmax(0,1fr) clamp(128px,26%,168px)}
+.gvis:has(.browser):has(.gvid) .browser{align-self:center}
+.gvid{display:block;position:relative;border:2px solid rgba(251,252,255,.78);border-radius:10px;overflow:hidden;text-decoration:none;background:#000;box-shadow:0 14px 32px rgba(0,0,0,.32);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.gvid img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.gvid .vtag{position:absolute;top:.55rem;left:.55rem;background:rgba(11,16,56,.88);color:var(--amber);font:600 .66rem var(--m);padding:.2rem .52rem;border-radius:30px;border:1px solid rgba(255,180,35,.5)}
+.gvid .vcta{position:absolute;inset:auto 0 0 0;padding:.55rem .7rem;background:var(--amber);color:var(--deep);font:600 .75rem var(--m);text-align:center}
+.gvid:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--amber)}
+@media(max-width:520px){.gvis:has(.browser):has(.gvid){grid-template-columns:1fr}.gvis .gvid{max-width:210px}}
+.gcreatives{margin-top:1.35rem;padding-top:1.15rem;border-top:1px solid rgba(251,252,255,.2)}
+.gcr-head{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.gcr-meta .where{margin-bottom:0}
+.gcr-note{font:400 .75rem/1.45 var(--m);color:rgba(251,252,255,.76);margin-top:.2rem}
+.gcr-ctrl{display:flex;gap:.4rem;align-items:center}
+.gcr-btn{font:500 .73rem var(--m);cursor:pointer;border:1px solid rgba(251,252,255,.75);background:transparent;color:var(--white);border-radius:4px;padding:.3rem .62rem;min-height:34px}
+.gcr-btn:hover{background:var(--amber);border-color:var(--amber);color:var(--deep)}
+.gstrip{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.2rem .1rem .65rem;scrollbar-width:thin}
+.gstrip .ritem{flex:0 0 clamp(134px,18vw,174px);scroll-snap-align:start;margin:0}
+.gstrip.as-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.gstrip.as-grid .ritem{flex:none}
+@media(max-width:620px){.gstrip.as-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gstrip .lbx{display:block;width:100%;height:auto;border-radius:7px;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .2s ease-out,box-shadow .2s ease-out}
+.gstrip .lbx:hover,.gstrip .lbx:focus-visible{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.45),5px 5px 0 var(--amber)}
+.gstrip figcaption{display:none}
+@media(prefers-reduced-motion:no-preference){
+  #v-growth.on .dossier{animation:honorIn .75s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*.12s + .08s)}
+  .dossier details[open] .d-body>*{animation:honorRise .45s cubic-bezier(.2,.7,.2,1) backwards}
+  .dossier details[open] .d-body>*:nth-child(2){animation-delay:.07s}
+  .dossier details[open] .d-body>*:nth-child(3){animation-delay:.14s}
+}
 /* honors room: same straight-then-tilt behaviour for every image */
 #v-honors .lbx{transform:none;border-radius:6px;box-shadow:0 10px 24px rgba(16,22,63,.22);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,filter .5s}
 #v-honors .lbx:hover,#v-honors .lbx:focus-visible{transform:translateY(-8px) scale(1.03) rotate(-.7deg);box-shadow:0 22px 44px rgba(16,22,63,.35),10px 10px 0 var(--amber);filter:saturate(1.12) brightness(1.04)}
@@ -622,8 +691,16 @@ growth:{
   lead:'Alongside engineering, I lead marketing: campaigns, content, websites and conversion tracking.',
   stats:[['62K+','ad impressions'],['1.5K+','link clicks'],['189','messaging conversations'],['~$113','total Meta ad spend']],
   folds:[
-   {t:'Namaa · Marketing and growth team lead',open:true,media:{type:'browser',domain:'namaa-pos.vercel.app',url:'https://namaa-pos.vercel.app/',src:'img/namaa-live.jpg',alt:'The Namaa website hero'},grid:{label:'Namaa social posts',items:[{src:'img/namaa-post-01.jpg',w:1080,h:1350,alt:'Namaa social post. Post 1 of 8: “This is Namaa. Run your shop, all in one place.”',cap:'Post 1 of 8: “This is Namaa. Run your shop, all in one place.”'},{src:'img/namaa-post-02.jpg',w:1080,h:1350,alt:'Namaa social post. Post 2 of 8: “Try it first, then decide at your own pace.” A free trial.',cap:'Post 2 of 8: “Try it first, then decide at your own pace.” A free trial.'},{src:'img/namaa-post-03.jpg',w:1080,h:1350,alt:'Namaa social post. Post 3 of 8: “Internet down? Selling continues.” Online and offline selling.',cap:'Post 3 of 8: “Internet down? Selling continues.” Online and offline selling.'},{src:'img/namaa-post-04.jpg',w:1080,h:1350,alt:'Namaa social post. Post 4 of 8: “From day one, we are with you.” Shop setup.',cap:'Post 4 of 8: “From day one, we are with you.” Shop setup.'},{src:'img/namaa-post-05.jpg',w:1080,h:1350,alt:'Namaa social post. Post 5 of 8: “Everyone has their own permissions.” User roles.',cap:'Post 5 of 8: “Everyone has their own permissions.” User roles.'},{src:'img/namaa-post-06.jpg',w:1080,h:1350,alt:'Namaa social post. Post 6 of 8: “Your shop grows, and Namaa grows with it.” Custom properties.',cap:'Post 6 of 8: “Your shop grows, and Namaa grows with it.” Custom properties.'},{src:'img/namaa-post-07.jpg',w:1080,h:1350,alt:'Namaa social post. Post 7 of 8: “Wherever you work, Namaa is with you.” Computers and phones.',cap:'Post 7 of 8: “Wherever you work, Namaa is with you.” Computers and phones.'},{src:'img/namaa-post-08.jpg',w:1080,h:1350,alt:'Namaa social post. Post 8 of 8: “Launch price, in 3 payments.” $600 in total, plus 200 shekels a year for support, updates and maintenance.',cap:'Post 8 of 8: “Launch price, in 3 payments.” $600 in total, plus 200 shekels a year for support, updates and maintenance.'}]},body:'<ul><li>Lead a team from campaign idea to publishing.</li><li>Helped create the marketing website, product videos, visuals and social content for an accounting, sales, inventory and point-of-sale platform.</li><li>Ran Meta Ads engagement and sales campaigns, driving 52 messaging conversations and 25K+ impressions on about $69 of spend ($1.26 to $1.42 per conversation).</li><li><a href="https://namaa-pos.vercel.app/" target="_blank" rel="noopener">See the Namaa site</a></li></ul>'},
-   {t:'Chairna · Marketing and growth lead',media:{type:'browser',domain:'chairna.netlify.app',url:'https://chairna.netlify.app/',src:'img/chairna-live.jpg',alt:'The Chairna website, colours section'},body:'<ul><li>Built the whole digital presence: website, social pages, campaign ideas, visuals, customer messages and price negotiation.</li><li>Produced the Chairna video ad end to end, from the first idea to the final video.</li><li>Ran Meta Ads on Facebook and Instagram, tracking clicks, page views, conversations and WhatsApp conversions.</li><li>488 landing-page views. About $0.03 per page view and $0.22 per conversation on the respective campaigns.</li><li><a href="https://chairna.netlify.app/" target="_blank" rel="noopener">chairna.netlify.app</a></li></ul><a class="vid" href="https://drive.google.com/file/d/1M89YVrGjkkR1L7BE9LAOE7f-FTGSK1MI/view?usp=sharing" target="_blank" rel="noopener"><img src="img/chairna-video-ad.jpg" width="540" height="973" alt="A frame from the Chairna video ad: a cat on a white boucle chair with an elephant behind it" loading="lazy"><span>Watch the video ad ↗</span></a>'}]
+   {title:'Namaa',role:'Marketing and growth team lead',tag:'B2B SaaS · POS',
+    kpis:[['52','messaging conversations'],['25K+','ad impressions'],['$1.26–$1.42','per conversation'],['~$69','Meta ad spend']],
+    media:{type:'browser',domain:'namaa-pos.vercel.app',url:'https://namaa-pos.vercel.app/',src:'img/namaa-live.jpg',alt:'The Namaa website hero'},
+    grid:{label:'Selected Namaa social posts',note:'A selection of 8 posts from the wider set created for Namaa — click any post to zoom.',items:[{src:'img/namaa-post-01.jpg',w:1080,h:1350,alt:'Namaa social post (sample 1 of 8 shown): “This is Namaa. Run your shop, all in one place.”',cap:'Selected post (1 of 8 shown): “This is Namaa. Run your shop, all in one place.”'},{src:'img/namaa-post-02.jpg',w:1080,h:1350,alt:'Namaa social post (sample 2 of 8 shown): “Try it first, then decide at your own pace.” A free trial.',cap:'Selected post (2 of 8 shown): “Try it first, then decide at your own pace.” A free trial.'},{src:'img/namaa-post-03.jpg',w:1080,h:1350,alt:'Namaa social post (sample 3 of 8 shown): “Internet down? Selling continues.” Online and offline selling.',cap:'Selected post (3 of 8 shown): “Internet down? Selling continues.” Online and offline selling.'},{src:'img/namaa-post-04.jpg',w:1080,h:1350,alt:'Namaa social post (sample 4 of 8 shown): “From day one, we are with you.” Shop setup.',cap:'Selected post (4 of 8 shown): “From day one, we are with you.” Shop setup.'},{src:'img/namaa-post-05.jpg',w:1080,h:1350,alt:'Namaa social post (sample 5 of 8 shown): “Everyone has their own permissions.” User roles.',cap:'Selected post (5 of 8 shown): “Everyone has their own permissions.” User roles.'},{src:'img/namaa-post-06.jpg',w:1080,h:1350,alt:'Namaa social post (sample 6 of 8 shown): “Your shop grows, and Namaa grows with it.” Custom properties.',cap:'Selected post (6 of 8 shown): “Your shop grows, and Namaa grows with it.” Custom properties.'},{src:'img/namaa-post-07.jpg',w:1080,h:1350,alt:'Namaa social post (sample 7 of 8 shown): “Wherever you work, Namaa is with you.” Computers and phones.',cap:'Selected post (7 of 8 shown): “Wherever you work, Namaa is with you.” Computers and phones.'},{src:'img/namaa-post-08.jpg',w:1080,h:1350,alt:'Namaa social post (sample 8 of 8 shown): “Launch price, in 3 payments.” $600 in total, plus 200 shekels a year for support, updates and maintenance.',cap:'Selected post (8 of 8 shown): “Launch price, in 3 payments.” $600 in total, plus 200 shekels a year for support, updates and maintenance.'}]},
+    body:'<ul><li>Lead a team from campaign idea to publishing.</li><li>Helped create the marketing website, product videos, visuals and social content for an accounting, sales, inventory and point-of-sale platform.</li><li>Ran Meta Ads engagement and sales campaigns, driving 52 messaging conversations and 25K+ impressions on about $69 of spend ($1.26 to $1.42 per conversation).</li></ul>'},
+   {title:'Chairna',role:'Marketing and growth lead',tag:'B2C Brand · Furniture',
+    kpis:[['488','landing-page views'],['$0.03','per page view'],['137','conversations'],['$0.22','per conversation']],
+    media:{type:'browser',domain:'chairna.netlify.app',url:'https://chairna.netlify.app/',src:'img/chairna-live.jpg',alt:'The Chairna website, colours section'},
+    video:{href:'https://drive.google.com/file/d/1M89YVrGjkkR1L7BE9LAOE7f-FTGSK1MI/view?usp=sharing',src:'img/chairna-video-ad.jpg',w:540,h:973,alt:'A frame from the Chairna video ad: a cat on a white boucle chair with an elephant behind it',label:'Watch video ad ↗'},
+    body:'<ul><li>Built the whole digital presence: website, social pages, campaign ideas, visuals, customer messages and price negotiation.</li><li>Produced the Chairna video ad end to end, from the first idea to the final video.</li><li>Ran Meta Ads on Facebook and Instagram, tracking clicks, page views, conversations and WhatsApp conversions.</li><li>488 landing-page views. About $0.03 per page view and $0.22 per conversation on the respective campaigns.</li></ul>'}]
 }
 };
 
@@ -701,7 +778,21 @@ view('honors',`<div class="band"><div class="wrap">${head('Honors','Recognition 
 
 /* growth */
 {const g=CONTENT.growth;
- view('growth',`<div class="band dark"><div class="wrap">${head('Growth · 2026','I can also get people through the door',g.lead)}${stats(g.stats)}${folds(g.folds)}</div></div>`);}
+ const gkpis=l=>l&&l.length?`<div class="gkpis">${l.map(k=>`<div class="gkpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>`:'';
+ const gvis=f=>{
+  const br=media(f.media), vd=f.video?`<a class="gvid" href="${f.video.href}" target="_blank" rel="noopener"><span class="vtag">9:16 Video Ad</span><img src="${f.video.src}" width="${f.video.w}" height="${f.video.h}" alt="${f.video.alt||''}" loading="lazy"><span class="vcta">${f.video.label||'Watch video ↗'}</span></a>`:'';
+  return (br||vd)?`<div class="gvis">${br}${vd}</div>`:''; };
+ const gstrip=m=>{ if(!m||!m.items||!m.items.length) return ''; const gg=++gid;
+  return `<div class="gcreatives"><div class="gcr-head"><div class="gcr-meta">${m.label?`<p class="where">${m.label}</p>`:''}${m.note?`<p class="gcr-note">${m.note}</p>`:''}</div><div class="gcr-ctrl"><button type="button" class="gcr-btn" data-gs="-1" aria-label="Scroll posts left">←</button><button type="button" class="gcr-btn" data-gs="1" aria-label="Scroll posts right">→</button><button type="button" class="gcr-btn" data-gt>View 4×2 grid</button></div></div><div class="gstrip" tabindex="0" aria-label="${m.label||'Posts'}">${m.items.map((x,i)=>fig(x,gg,i)).join('')}</div>${m.href?`<a class="btn pgmore" href="${m.href}" target="_blank" rel="noopener">${m.btn||'See more'} ↗</a>`:''}</div>`; };
+ const gcard=(f,i)=>{
+  const parts=(f.t||'').split(' · '), title=f.title||parts[0]||'', role=f.role||parts.slice(1).join(' · ')||'';
+  const thumbs=[]; if(f.media&&!Array.isArray(f.media)&&f.media.src) thumbs.push({src:f.media.src,c:'th-web',w:88,h:56}); else if(Array.isArray(f.media)&&f.media[0]){ const m0=f.media[0], v=m0.h>m0.w; thumbs.push({src:m0.src,c:v?'th-post':'th-web',w:v?54:88,h:v?68:56}); }
+  if(f.video?.src) thumbs.push({src:f.video.src,c:'th-vid',w:52,h:93}); else if(f.grid?.items?.[0]) thumbs.push({src:f.grid.items[0].src,c:'th-post',w:54,h:68});
+  const acts=[]; if(f.media?.url) acts.push(`<a class="btn pri" href="${f.media.url}" target="_blank" rel="noopener">Open ${f.media.domain||'live site'} ↗</a>`);
+  if(f.video?.href) acts.push(`<a class="btn" href="${f.video.href}" target="_blank" rel="noopener">${f.video.label||'Watch video ↗'}</a>`);
+  const hasVis=!!(f.media||f.video);
+  return `<article class="dossier${hasVis?' has-vis':''}" style="--i:${i}"><details${f.open?' open':''}><summary><div class="d-main"><div class="d-head"><span class="gnum">${String(i+1).padStart(2,'0')}</span><strong class="d-title">${title}</strong>${f.tag?`<span class="gtag">${f.tag}</span>`:''}</div>${role?`<span class="d-role">${role}</span>`:''}${f.kpis&&f.kpis.length?`<div class="d-pills">${f.kpis.slice(0,3).map(k=>`<span class="d-pill">${k[0]} ${k[1]}</span>`).join('')}</div>`:''}</div><div class="d-right">${thumbs.length?`<div class="d-thumbs" aria-hidden="true">${thumbs.map(t=>`<img class="${t.c}" src="${t.src}" width="${t.w}" height="${t.h}" alt="" loading="lazy">`).join('')}</div>`:''}<span class="d-icon" aria-hidden="true">+</span></div></summary><div class="d-body">${gkpis(f.kpis)}<div class="gbody"><div class="gcopy">${f.body||''}${acts.length?`<div class="gacts">${acts.join('')}</div>`:''}</div>${gvis(f)}</div>${gstrip(f.grid)}${f.after||''}</div></details></article>`; };
+ view('growth',`<div class="band dark"><div class="wrap">${head('Growth · 2026','I can also get people through the door',g.lead)}${stats(g.stats)}<div class="dossiers">${g.folds.map(gcard).join('')}</div></div></div>`);}
 
 /* quick check for incomplete entries (shows in the console only) */
 CONTENT.projects.forEach(p=>['id','title','when','blurb','tools'].forEach(k=>p[k]||console.warn('project missing',k,p.id)));
@@ -717,7 +808,7 @@ let workSeen=false;
 function route(){
   let h=location.hash.slice(1)||'home'; if(!ROUTES.includes(h)) h='home';
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
-  if(h==='growth') $$('#v-growth .fold details').forEach((d,i)=>{ d.open=(i===0); });
+  if(h==='growth') $$('#v-growth .dossier details').forEach((d,i)=>{ d.open=!!CONTENT.growth.folds[i]?.open; });
   const g=full.some(p=>p.id===h)?'work':h;
   $$('.dock a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+g));
   if(g==='work') workSeen=true; $('.dock a[href="#work"]').classList.toggle('hint',!workSeen);
@@ -815,8 +906,12 @@ if(!calm) $$('.portrait').forEach(f=>{ const set=e=>{ const r=f.getBoundingClien
   f.addEventListener('pointermove',set); f.addEventListener('pointerleave',off); f.addEventListener('pointercancel',off); });
 $$('.shot img,.portrait img').forEach(i=>{ const bad=()=>i.closest('.shot,.portrait').classList.add('empty'); i.addEventListener('error',bad); if(i.complete&&!i.naturalWidth) bad(); });
 
-/* reels: previous and next buttons */
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-r]'); if(!b) return; const t=b.closest('.reel').querySelector('.rtrack'); t.scrollBy({left:+b.dataset.r*t.clientWidth*.8,behavior:calm?'auto':'smooth'}); });
+/* reels and growth filmstrips: previous/next buttons and grid toggle */
+document.addEventListener('click',e=>{
+  const gs=e.target.closest('[data-gs]'); if(gs){ const t=gs.closest('.gcreatives').querySelector('.gstrip'); t.scrollBy({left:+gs.dataset.gs*t.clientWidth*.75,behavior:calm?'auto':'smooth'}); return; }
+  const gt=e.target.closest('[data-gt]'); if(gt){ const t=gt.closest('.gcreatives').querySelector('.gstrip'), on=t.classList.toggle('as-grid'); gt.textContent=on?'Compact filmstrip':'View 4×2 grid'; return; }
+  const b=e.target.closest('[data-r]'); if(!b) return; const t=b.closest('.reel').querySelector('.rtrack'); t.scrollBy({left:+b.dataset.r*t.clientWidth*.8,behavior:calm?'auto':'smooth'});
+});
 
 /* lightbox */
 const lb=$('#lb'); let set=[], at=0, opener=null;
