@@ -72,9 +72,11 @@ h1:focus,h2:focus{outline:none}
 .tags span{font:500 .74rem var(--m);border:1px solid currentColor;border-radius:30px;padding:.2rem .7rem}
 
 /* views */
+#main,.foot{overflow-x:clip}
+#v-home{overflow-x:hidden}
 .view{display:none;overflow-x:clip}
-.view.on{display:block;animation:enter .5s cubic-bezier(.2,.7,.2,1)}
-@keyframes enter{from{opacity:0;transform:translateX(5vw)}to{opacity:1;transform:none}}
+.view.on{display:block;animation:enter .42s cubic-bezier(.2,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .slide{will-change:transform}
 
 /* hero */
@@ -163,8 +165,9 @@ figcaption{font:400 .76rem/1.5 var(--m);opacity:.8;margin-top:.5rem}
 .form header{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px;font-weight:600}
 .f{display:grid;grid-template-columns:5.5rem 1fr;gap:8px;margin:7px 0;align-items:center}
 .f small{font:400 .68rem var(--m);color:var(--mute)}
-.f div{border:2px solid transparent;border-bottom:1px solid var(--line);padding:2px 6px;min-height:28px;filter:blur(var(--blur,1.1px));transition:border-color .3s}
-.form.boxed .f div{border-color:var(--blue)}
+.f div{border-bottom:1px solid var(--line);padding:3px 7px;min-height:28px;color:transparent;text-shadow:0 0 calc(var(--blur,1.1px)*1.7) var(--ink);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .3s,border-color .3s}
+.form.sharp .f div{color:var(--ink);text-shadow:none}
+.form.boxed .f div{border-bottom-color:transparent;box-shadow:inset 0 0 0 2px var(--blue)}
 .stamp{position:absolute;right:14px;top:84px;border:4px double var(--red);color:var(--red);border-radius:50%;width:96px;height:96px;display:grid;place-content:center;text-align:center;font:600 .75rem var(--m);transform:rotate(-16deg);opacity:var(--stamp,.8)}
 pre{margin:14px 0 0;background:var(--deep);color:#bfe9da;font:400 .7rem/1.55 var(--m);padding:10px;overflow-x:auto;min-height:92px}
 .steps{list-style:none;padding:0;margin:1.2rem 0 0}
@@ -711,7 +714,7 @@ music:{
     media:[{src:'img/family.jpg',w:750,h:493,alt:'A family group with an oud and a frame drum performing on stage',cap:'As a child with my family at the An-Najah National University festival, 22 September 2016.'}],
     after:'<p style="margin-top:.8rem"><a href="https://www.youtube.com/@amrotaha853" target="_blank" rel="noopener">Watch the archive on YouTube</a></p>'},
    {t:'Sanabel, Birzeit University choir',body:'<p>Years of rehearsals led by Dr. Jeries Boullata, including the 48th graduation ceremony.</p>',
-    media:[{src:'img/choir.jpg',w:1400,h:572,alt:'Sanabel choir and musicians on an outdoor graduation stage',cap:'Sanabel at the 48th graduation ceremony. Photo: Studio Farah.'},
+    media:[{src:'img/choir.jpg',w:1400,h:572,alt:'Sanabel choir and musicians on an outdoor graduation stage',cap:'Sanabel at the 48th graduation ceremony.'},
      {src:'img/grad-badge.jpg',w:674,h:440,alt:'My Sanabel choir badge for the 48th Birzeit University graduation ceremony',cap:'My Sanabel badge for the 48th graduation ceremony.'}]},
    {t:'Welcoming new students',body:'<p>We played oud and sang so first-year students would feel at home from day one.</p>',
     media:[{src:'img/welcome.jpg',w:1200,h:799,alt:'Three musicians seated on stage playing string instruments',cap:'Nasib Shaheen Theatre, Birzeit University.'}]},
@@ -920,7 +923,9 @@ function scan(){
   const p=calm?1:Math.min(1,Math.max(0,raw));
   form.style.setProperty('--tilt',(-7*(1-Math.min(1,p/.22)))+'deg');
   form.style.setProperty('--stamp',.8-.72*Math.min(1,Math.max(0,(p-.25)/.2)));
-  form.style.setProperty('--blur',(1.1*(1-Math.min(1,Math.max(0,(p-.45)/.3))))+'px');
+  const b=1.1*(1-Math.min(1,Math.max(0,(p-.45)/.3)));
+  form.style.setProperty('--blur',b.toFixed(2)+'px');
+  form.classList.toggle('sharp',b<.05);
   const n=[.2,.42,.62,.82].filter(v2=>p>=v2).length; if(n===last) return; last=n;
   lis().forEach((l,i)=>l.classList.toggle('on',i<n)); form.classList.toggle('boxed',n>=3);
   $('#out').textContent=n<4?['waiting for page…','page aligned','stamp suppressed','4 fields located'][n]:'{\n  "name": "شركة المثال للتجارة",\n  "amount": 12500.00,\n  "date": "2026-01-15",\n  "type": "guarantee"\n}';
