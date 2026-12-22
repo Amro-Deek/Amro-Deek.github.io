@@ -62,6 +62,11 @@ h1:focus,h2:focus{outline:none}
 .vid img{display:block;width:100%;height:auto}
 .vid span{position:absolute;inset:auto 0 0 0;padding:.65rem .85rem;background:var(--amber);color:var(--deep);font:600 .88rem var(--m)}
 .vid:hover{transform:translateY(-3px)}
+.vcard{display:block;max-width:560px;margin-top:1rem;border:2px solid currentColor;border-radius:6px;overflow:hidden;text-decoration:none;background:var(--deep);box-shadow:0 12px 28px rgba(0,0,0,.42);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,filter .5s}
+.vcard .vthumb{display:block;overflow:hidden;aspect-ratio:16/9}
+.vcard img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.vcard .vbar{display:flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:center;justify-content:space-between;padding:.68rem .95rem;background:var(--amber);color:var(--deep);font:600 .8rem var(--m)}
+.vcard:hover,.vcard:focus-visible{transform:translateY(-8px) scale(1.03) rotate(-.7deg);box-shadow:0 22px 44px rgba(0,0,0,.5),10px 10px 0 var(--amber);filter:saturate(1.12) brightness(1.04)}
 .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:2.5rem;margin-top:2rem;align-items:start}
 .two>*{min-width:0}
@@ -377,8 +382,9 @@ pre{margin:14px 0 0;background:var(--deep);color:#bfe9da;font:400 .7rem/1.55 var
 #v-music .lbx:hover,#v-music .lbx:focus-visible{transform:translateY(-8px) scale(1.03) rotate(-.7deg);box-shadow:0 22px 44px rgba(0,0,0,.5),10px 10px 0 var(--amber);filter:saturate(1.12) brightness(1.04)}
 #v-music .ritem:nth-child(even) .lbx:hover,#v-music .ritem:nth-child(even) .lbx:focus-visible{transform:translateY(-8px) scale(1.03) rotate(.7deg)}
 #v-music .ritem:hover figcaption{color:var(--amber);translate:6px 0}
+#v-music .vcard{margin:1.2rem 12px 1.2rem .4rem}
 @media(prefers-reduced-motion:no-preference){
-  #v-music details[open] .ritem{animation:honorRise .7s cubic-bezier(.2,.7,.2,1) backwards}
+  #v-music details[open] .ritem,#v-music details[open] .vcard{animation:honorRise .7s cubic-bezier(.2,.7,.2,1) backwards}
   #v-music details[open] .ritem:nth-child(2){animation-delay:.12s}
   #v-music details[open] .ritem:nth-child(3){animation-delay:.24s}
 }
@@ -600,7 +606,7 @@ rooms:[
   {id:'work',title:'Work',cls:'',cta:'See my work',blurb:'Go microservices, a crawler for 40,000+ records, a verified student marketplace, an Arabic bank-form reader and a trilingual store.'},
   {id:'honors',title:'Honors',cls:'k4',cta:'See my honors',blurb:'The Baramki Award, the Palestinian Student Scholarship Fund and other recognition.'},
   {id:'music',title:'Music',cls:'k2',cta:'Hear my music',blurb:'Oud, my family band and the Birzeit University choir. There is an oud you can play.'},
-  {id:'growth',title:'Growth',cls:'k3',cta:'See my growth',blurb:'Meta ads, websites and content. 62K+ impressions and 189 messaging conversations on about $113 of spend.'}
+  {id:'growth',title:'Marketing and growth',nav:'Marketing',cls:'k3',cta:'See my marketing and growth',blurb:'Meta ads, websites and content. 62K+ impressions and 189 messaging conversations on about $113 of spend.'}
 ],
 
 me:{
@@ -608,8 +614,8 @@ me:{
   intro:[
     'I am a full stack software engineer and a 2026 Computer Science graduate of Birzeit University. My core is backend engineering in Java and Go: hexagonal architecture, PostgreSQL, secure access with Keycloak, and cloud delivery on AWS with automated tests and CI/CD.',
     'I have worked on production systems for clients in Saudi Arabia, Qatar and Turkey. At <a class="xl" href="#janbik">Janbik</a>, I built Go microservices on hexagonal architecture, with Keycloak role-based access, type-safe PostgreSQL access through sqlc, and CI/CD with Playwright end-to-end tests. For my graduation project, <a class="xl" href="#dealna">Dealna</a>, I led the technical side of a verified student marketplace with hybrid semantic search and fair queues.',
-    'I also build data automation and the web around it: <a class="xl" href="#sinavbox">crawlers that collected 40,000+ records</a>, <a class="xl" href="#ocr">a computer vision project for a bank</a> that took Arabic form reading from 85% to 97% accuracy on real scans, and <a class="xl" href="#tafaseel">a trilingual online store I own with 900+ products</a>. I have led marketing for many projects too.'],
-  facts:[['Based in','Palestine (UTC+3)'],['Studied','B.Sc. Computer Science, Birzeit University, 2026'],['Core stack','Java, Go, PostgreSQL, AWS, Keycloak'],['Also','Python, TypeScript, React, Next.js, Qdrant'],['Open to','Remote and on-site roles, full-time or contract']],
+    'I also build data automation and the web around it: <a class="xl" href="#sinavbox">crawlers that collected 40,000+ records</a>, <a class="xl" href="#ocr">a computer vision project for a bank</a> that took Arabic form reading from 85% to 97% accuracy on real scans, and <a class="xl" href="#tafaseel">a trilingual online store I own with 900+ products</a>. I have led marketing and growth for many projects too.'],
+  facts:[['Based in','Palestine (UTC+2)'],['Studied','B.Sc. Computer Science, Birzeit University, 2026'],['Core stack','Java, Go, PostgreSQL, AWS, Keycloak'],['Also','Python, TypeScript, React, Next.js, Qdrant'],['Open to','Remote and on-site roles, full-time or contract']],
   folds:[
     {t:'What I studied',open:true,body:'<p>B.Sc. Computer Science, Birzeit University, 2026.</p><p style="margin-top:.6rem">Coursework: distributed systems, web services, databases, operating systems, networks, data structures, algorithms, software engineering, security, encryption and steganography, AI, compilers, QA, mobile development and HCI.</p>'},
     {t:'Training',body:'<p><strong>Quiz Plus, Ramallah</strong> · Summer 2025 · 240 hours of backend training</p><ul><li>Built production-ready RESTful services utilizing Java 8 and Spring Boot based on Clean Architecture, SOLID principles, and core Design Patterns, implementing robust centralized error handling.</li><li>Secured API endpoints utilizing Spring Security (JWT, OAuth2) and managed advanced data persistence, transaction isolation, and optimized querying utilizing Hibernate (JPA).</li></ul>',
@@ -713,6 +719,7 @@ music:{
    {t:'Growing up with the family band',open:true,body:'<p>My parents raised us on committed song, from the school of Sheikh Imam and Ahmed Fouad Negm. With our family group, Ushaq al-Sheikh Imam, we performed on many stages, including the Mahmoud Darwish Museum, Al-Hamra Palace and Sareyyet Ramallah, all the way to Haifa and Nazareth.</p>',
     media:[{src:'img/family.jpg',w:750,h:493,alt:'A family group with an oud and a frame drum performing on stage',cap:'As a child with my family at the An-Najah National University festival, 22 September 2016.'}],
     after:'<p style="margin-top:.8rem"><a href="https://www.youtube.com/@amrotaha853" target="_blank" rel="noopener">Watch the archive on YouTube</a></p>'},
+   {t:'Directing “Sawaq”, my father\'s music video',body:'<p>Created the music video for my father\'s song <strong>Sawaq (سوّاق)</strong> — handling the visual concept, video editing, synced lyrics and overall visual direction from start to finish.</p><a class="vcard" href="https://www.youtube.com/watch?v=QdmjU_bKW6E" target="_blank" rel="noopener"><span class="vthumb"><img src="img/sawaq-video.jpg" width="1280" height="720" alt="Thumbnail for the Sawaq music video: a vintage blue-and-cream bus on a hillside at sunset with Arabic calligraphy reading Sawaq, and a split frame below showing a mother and child looking out the bus window toward a man on a bench" loading="lazy"></span><span class="vbar"><span>Sawaq (سوّاق) · Music video</span><span>Watch on YouTube ↗</span></span></a>'},
    {t:'Sanabel, Birzeit University choir',body:'<p>Years of rehearsals led by Dr. Jeries Boullata, including the 48th graduation ceremony.</p>',
     media:[{src:'img/choir.jpg',w:1400,h:572,alt:'Sanabel choir and musicians on an outdoor graduation stage',cap:'Sanabel at the 48th graduation ceremony.'},
      {src:'img/grad-badge.jpg',w:674,h:440,alt:'My Sanabel choir badge for the 48th Birzeit University graduation ceremony',cap:'My Sanabel badge for the 48th graduation ceremony.'}]},
@@ -722,7 +729,7 @@ music:{
 },
 
 growth:{
-  lead:'Alongside engineering, I lead marketing: campaigns, content, websites and conversion tracking.',
+  lead:'Alongside engineering, I lead marketing and growth: campaigns, content, websites and conversion tracking.',
   stats:[['62K+','ad impressions'],['1.5K+','link clicks'],['189','messaging conversations'],['~$113','total Meta ad spend']],
   folds:[
    {title:'Namaa',role:'Marketing and growth team lead',tag:'B2B SaaS · POS',
@@ -764,7 +771,7 @@ const head=(where,h,lead,extra='')=>`<p class="where">${where}</p><h1 style="fon
 
 /* home tiles */
 $('#rooms').innerHTML=CONTENT.rooms.map((r,i)=>`<a class="tile ${r.cls} slide" data-side="${i%2?'l':'r'}" href="#${r.id}"><p class="where" style="color:inherit;opacity:.8">Room ${i+1}</p><h2>${r.title}</h2><p>${r.blurb}</p><span class="go">${r.cta||'Open '+r.title.toLowerCase()} →</span></a>`).join('');
-$('#dock').innerHTML=`<a href="#home">Home</a>`+CONTENT.rooms.map(r=>`<a href="#${r.id}">${r.title}</a>`).join('');
+$('#dock').innerHTML=`<a href="#home">Home</a>`+CONTENT.rooms.map(r=>`<a href="#${r.id}">${r.nav||r.title}</a>`).join('');
 
 /* me */
 {const m=CONTENT.me;
@@ -826,7 +833,7 @@ view('honors',`<div class="band"><div class="wrap">${head('Honors','Recognition 
   if(f.video?.href) acts.push(`<a class="btn" href="${f.video.href}" target="_blank" rel="noopener">${f.video.label||'Watch video ↗'}</a>`);
   const hasVis=!!(f.media||f.video);
   return `<article class="dossier${hasVis?' has-vis':''}" style="--i:${i}"><details${f.open?' open':''}><summary><div class="d-info"><div class="d-head"><span class="gnum">${String(i+1).padStart(2,'0')}</span><strong class="d-title">${title}</strong>${f.tag?`<span class="gtag">${f.tag}</span>`:''}</div>${role?`<span class="d-role">${role}</span>`:''}</div>${f.kpis&&f.kpis.length?`<div class="d-pills">${f.kpis.slice(0,3).map(k=>`<span class="d-pill">${k[0]} ${k[1]}</span>`).join('')}</div>`:''}${thumbs.length?`<div class="d-thumbs" aria-hidden="true">${thumbs.map(t=>`<img class="${t.c}" src="${t.src}" width="${t.w}" height="${t.h}" alt="" loading="lazy">`).join('')}</div>`:''}<span class="d-icon" aria-hidden="true">+</span></summary><div class="d-body">${gkpis(f.kpis)}<div class="gbody"><div class="gcopy">${f.body||''}${acts.length?`<div class="gacts">${acts.join('')}</div>`:''}</div>${gvis(f)}</div>${gstrip(f.grid)}${f.after||''}</div></details></article>`; };
- view('growth',`<div class="band dark"><div class="wrap">${head('Growth · 2026','I can also get people through the door',g.lead)}${stats(g.stats)}<div class="dossiers">${g.folds.map(gcard).join('')}</div></div></div>`);}
+ view('growth',`<div class="band dark"><div class="wrap">${head('Marketing and growth','I can also get people through the door',g.lead)}${stats(g.stats)}<div class="dossiers">${g.folds.map(gcard).join('')}</div></div></div>`);}
 
 /* quick check for incomplete entries (shows in the console only) */
 CONTENT.projects.forEach(p=>['id','title','when','blurb','tools'].forEach(k=>p[k]||console.warn('project missing',k,p.id)));
